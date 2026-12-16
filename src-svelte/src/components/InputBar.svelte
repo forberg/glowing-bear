@@ -332,10 +332,10 @@
   }
 
   // `confirmed` is set only by the "Send anyway" answer to the duplicate-link warning. Every
-  // other caller — Enter and the send button — passes nothing. The gate asks for
+  // other caller — Enter and the send button — leaves it false. The gate asks for
   // `confirmed === true` rather than for a truthy value, so a DOM binding that hands this
   // function a MouseEvent or KeyboardEvent can never answer the warning by accident.
-  async function handleSend(confirmed = false) {
+  async function handleSend(confirmed = false, keepFocus = false) {
     if (message.length === 0) return;
 
     // Refused before the composer is emptied. The send below clears the textarea
@@ -481,7 +481,7 @@
         // focused or typed into while this send was flying belongs to the next
         // message, so the blur is skipped: taking that focus away is the difference
         // between a composer that empties and one the reader is typing in.
-        if (outstandingClaims.size === 0 && !claim.claimed) inputRef.blur();
+        if (!keepFocus && outstandingClaims.size === 0 && !claim.claimed) inputRef.blur();
       } else {
         // Keep focus on a failed send so the text can be corrected and retried, and
         // size the textarea for the text that came back.
@@ -1417,7 +1417,14 @@
       </button>
 
       <button
-        onclick={() => handleSend()}
+        onmousedown={(event) => {
+          if (event.button === 0 && document.activeElement === inputRef) event.preventDefault();
+        }}
+        onclick={() => {
+          // Focus during the tap so iOS can keep or reopen the keyboard.
+          inputRef?.focus({ preventScroll: true });
+          void handleSend(false, true);
+        }}
         disabled={!canSend}
         data-testid="send-button"
         aria-label="Send message"

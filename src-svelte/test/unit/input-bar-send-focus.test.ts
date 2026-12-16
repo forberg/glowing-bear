@@ -144,6 +144,22 @@ it('gives up focus when a send completes and the reader pressed nothing else', a
     expect(focusedEl(), 'an emptied composer gives up focus').not.toBe(input);
 });
 
+it('focuses the composer on a Send button click and keeps focus after delivery', async () => {
+    const target = render(InputBar as Component<Record<string, unknown>>);
+    openBuffer();
+
+    const input = typeInto(target, 'a message');
+    const send = target.querySelector<HTMLButtonElement>('[data-testid="send-button"]')!;
+    send.focus();
+    send.click();
+
+    expect(focusedEl()).toBe(input);
+    expect(sendMessage).toHaveBeenCalledWith('a message');
+    await settleSend(true);
+    expect(input.value).toBe('');
+    expect(focusedEl()).toBe(input);
+});
+
 it('leaves focus the reader took while the send was still in flight', async () => {
     const target = render(InputBar as Component<Record<string, unknown>>);
     openBuffer();
