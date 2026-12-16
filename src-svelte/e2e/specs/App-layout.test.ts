@@ -46,7 +46,11 @@ test('should display the topic modal when clicking topic bar', async () => {
 
 test('should display the input bar with buffer prefix', async () => {
     await expect(page.getByTestId('input-bar')).toBeVisible();
-    await expect(page.getByTestId('message-input')).toBeVisible();
+    const input = page.getByRole('textbox', { name: 'Message', exact: true });
+    await expect(input).toBeVisible();
+    await expect(input).toHaveAttribute('enterkeyhint', 'send');
+    await expect(input).not.toHaveAttribute('autocomplete');
+    await expect(input).not.toHaveAttribute('autocorrect');
     await expect(page.getByTestId('send-button')).toBeVisible();
 });
 

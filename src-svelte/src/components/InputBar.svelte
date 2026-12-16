@@ -1213,11 +1213,8 @@
 
   // Don't auto-focus the input on mount or buffer switch — user must use Alt+L or type a character to focus
 
-  // Set mobile-friendly input attributes that TypeScript DOM types don't include
   $effect(() => {
     if (inputRef) {
-      inputRef.setAttribute('autocorrect', 'off');
-      inputRef.autocomplete = 'off';
       inputRef.spellcheck = false;
       inputRef.enterKeyHint = 'send';
     }

@@ -130,7 +130,7 @@ test('a family CSS refuses paints the app default, not the proportional UI font'
     // body inherits Tailwind's proportional stack. A monospace IRC client
     // quietly stops being monospace while Settings still shows what was typed.
     const refused = ['   ', 'Foo, ', 'inherit', 'var(--x)'];
-    const appDefault = familyList('"Fira Mono", "Consolas", "Monaco", "Courier New", monospace');
+    const appDefault = familyList('ui-monospace, "SF Mono", Menlo, "Fira Mono", "Consolas", "Monaco", "Courier New", monospace');
 
     for (const typed of refused) {
         await input.fill(typed);

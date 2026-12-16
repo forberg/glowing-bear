@@ -14,7 +14,7 @@ import { cssPaints } from '#lib/cssValue.ts';
  *
  * | typed | painted |
  * |---|---|
- * | `""` | `"Fira Mono", Consolas, Monaco, "Courier New", monospace` — the `@theme` default, because an empty custom property is absent |
+ * | `""` | The `@theme` default, because an empty custom property is absent |
  * | `Menlo, monospace` | `Menlo, monospace` |
  * | `"   "` | `-apple-system, …, sans-serif` — the **proportional UI font**, not a monospace one |
  * | `Foo, ` | the same proportional UI font |
@@ -37,7 +37,7 @@ import { cssPaints } from '#lib/cssValue.ts';
  * stops matching the declaration in the stylesheet, because two spellings of
  * one default is how the placeholder starts lying.
  */
-export const FONT_FAMILY_DEFAULT_CSS = '"Fira Mono", "Consolas", "Monaco", "Courier New", monospace';
+export const FONT_FAMILY_DEFAULT_CSS = 'ui-monospace, "SF Mono", Menlo, "Fira Mono", "Consolas", "Monaco", "Courier New", monospace';
 
 /**
  * The spelling to write into `--font-mono` for a stored family, or `null` when
