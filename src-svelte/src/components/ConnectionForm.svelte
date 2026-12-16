@@ -232,6 +232,7 @@
 
 <main
   class="connection-page min-h-[100vh] min-h-dvh flex flex-col overflow-y-scroll font-ui"
+  style:padding-top="env(safe-area-inset-top, 0px)"
   style:background="linear-gradient(in oklab 135deg, var(--gb-bg), color-mix(in oklab, var(--gb-bg) 90%, var(--gb-accent)))"
 >
   <TauriTitlebar variant="standalone" />

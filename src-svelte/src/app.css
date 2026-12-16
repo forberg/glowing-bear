@@ -1714,6 +1714,16 @@
   position: relative;
 }
 
+/* Prevent Safari focus zoom without disabling pinch-to-zoom. */
+@media (any-pointer: coarse) {
+  input:not([type]),
+  input:is([type=text], [type=password], [type=search], [type=email], [type=url], [type=tel], [type=number]),
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+
 /* A finger needs more room than a mouse pointer. Only bar heights and
    paddings grow. The block sits outside the layers and after the themes, so
    a theme with its own spacing (dark-spacious) gets these sizes on a touch
